@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>eSim Automated Tool Manager</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="brand">
+                <div class="brand-icon">eS</div>
+                <div>
+                    <h1>eSim Tool Manager</h1>
+                    <p>Automated Dependency Management</p>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot" id="system-status-dot"></span>
+                <span id="system-status-text">Checking system...</span>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Main Dashboard -->
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div>
+                <h2>Tool Management Dashboard</h2>
+                <p>
+                    Monitor, install and update your eSim dependencies
+                    from one place.
+                </p>
+            </div>
+
+            <button class="btn btn-secondary" id="refresh-btn">
+                ↻ Refresh Status
+            </button>
+        </section>
+
+
+        <!-- Overview Cards -->
+        <section class="overview-grid">
+
+            <div class="overview-card">
+                <div class="overview-icon">⚙</div>
+                <div>
+                    <p>Total Tools</p>
+                    <h2 id="total-tools">2</h2>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon success-icon">✓</div>
+                <div>
+                    <p>Installed Tools</p>
+                    <h2 id="installed-tools">Loading...</h2>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon warning-icon">!</div>
+                <div>
+                    <p>Missing Tools</p>
+                    <h2 id="missing-tools">Loading...</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Tool Management -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Managed Tools</h2>
+                    <p>Check and manage your installed applications.</p>
+                </div>
+            </div>
+
+
+            <div class="tools-grid">
+
+                <!-- Ngspice Card -->
+                <article class="tool-card" id="ngspice-card">
+
+                    <div class="tool-card-header">
+                        <div class="tool-icon">N</div>
+
+                        <div class="tool-title">
+                            <h3>Ngspice</h3>
+                            <p>Circuit Simulation Tool</p>
+                        </div>
+
+                        <span class="status-badge status-loading"
+                              id="ngspice-status">
+                            Checking...
+                        </span>
+                    </div>
+
+                    <div class="tool-details">
+
+                        <div class="detail-row">
+                            <span>Installed Version</span>
+                            <strong id="ngspice-version">Checking...</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Installation Path</span>
+                            <strong id="ngspice-path">Checking...</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Dependencies</span>
+                            <strong id="ngspice-dependencies">Checking...</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-actions">
+                        <button class="btn btn-primary"
+                                data-action="install"
+                                data-tool="ngspice">
+                            Install
+                        </button>
+
+                        <button class="btn btn-secondary"
+                                data-action="update"
+                                data-tool="ngspice">
+                            Update
+                        </button>
+
+                        <button class="btn btn-outline"
+                                data-action="check"
+                                data-tool="ngspice">
+                            Check
+                        </button>
+                    </div>
+
+                    <p class="tool-message" id="ngspice-message"></p>
+
+                </article>
+
+
+                <!-- KiCad Card -->
+                <article class="tool-card" id="kicad-card">
+
+                    <div class="tool-card-header">
+                        <div class="tool-icon kicad-icon">K</div>
+
+                        <div class="tool-title">
+                            <h3>KiCad</h3>
+                            <p>Electronic Design Automation</p>
+                        </div>
+
+                        <span class="status-badge status-loading"
+                              id="kicad-status">
+                            Checking...
+                        </span>
+                    </div>
+
+                    <div class="tool-details">
+
+                        <div class="detail-row">
+                            <span>Installed Version</span>
+                            <strong id="kicad-version">Checking...</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Installation Path</span>
+                            <strong id="kicad-path">Checking...</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Dependencies</span>
+                            <strong id="kicad-dependencies">Checking...</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="tool-actions">
+                        <button class="btn btn-primary"
+                                data-action="install"
+                                data-tool="kicad">
+                            Install
+                        </button>
+
+                        <button class="btn btn-secondary"
+                                data-action="update"
+                                data-tool="kicad">
+                            Update
+                        </button>
+
+                        <button class="btn btn-outline"
+                                data-action="check"
+                                data-tool="kicad">
+                            Check
+                        </button>
+                    </div>
+
+                    <p class="tool-message" id="kicad-message"></p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Activity Logs -->
+        <section class="section logs-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Activity</h2>
+                    <p>View application logs and tool management activity.</p>
+                </div>
+
+                <span class="live-indicator">
+                    <span class="live-dot"></span>
+                    Live Logs
+                </span>
+            </div>
+
+            <div class="logs-container" id="logs-container">
+
+                <div class="log-placeholder" id="logs-placeholder">
+                    Loading activity logs...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                eSim Automated Tool Manager |
+                Built for eSim Semester Long Internship – Autumn 2026
+            </p>
+        </footer>
+
+    </main>
+
+
+    <!-- Confirmation / Action Dialog -->
+    <dialog id="action-dialog" class="action-dialog">
+
+        <div class="dialog-content">
+
+            <h2 id="dialog-title">Confirm Action</h2>
+
+            <p id="dialog-message">
+                Are you sure you want to continue?
+            </p>
+
+            <div id="command-preview" class="command-preview"
+                 hidden>
+                <h4>Command Preview</h4>
+                <pre id="command-text"></pre>
+            </div>
+
+            <div class="dialog-actions">
+                <button class="btn btn-outline" id="cancel-action">
+                    Cancel
+                </button>
+
+                <button class="btn btn-primary" id="preview-action">
+                    Preview Only
+                </button>
+
+                <button class="btn btn-danger" id="confirm-action">
+                    Confirm
+                </button>
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Notification -->
+    <div class="notification" id="notification" role="status"
+         aria-live="polite">
+        <span id="notification-message"></span>
+        <button id="close-notification" aria-label="Close notification">
+            ×
+        </button>
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

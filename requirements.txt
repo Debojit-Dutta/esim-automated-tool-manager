@@ -1,0 +1,11 @@
+# eSim Automated Tool Manager — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web framework
+flask>=3.0
+
+# Semantic version comparison (e.g. "2.1.0" > "2.0.3")
+packaging>=24.0
+
+# HTTP requests (used to query GitHub Releases API for latest versions)
+requests>=2.31

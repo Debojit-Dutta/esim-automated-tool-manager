@@ -1,0 +1,136 @@
+{
+  "_comment": "Auto-managed by config_manager.py. Edit manually only if necessary.",
+  "app": {
+    "version": "1.0.0",
+    "log_level": "INFO",
+    "log_max_bytes": 1048576,
+    "log_backup_count": 3
+  },
+  "tools": {
+    "ngspice": {
+      "display_name": "Ngspice",
+      "description": "Open-source mixed-level/mixed-signal circuit simulator.",
+      "homepage": "https://ngspice.sourceforge.io/",
+      "install_commands": {
+        "windows": [
+          "winget",
+          "install",
+          "--id",
+          "ngspice.ngspice",
+          "-e",
+          "--silent"
+        ],
+        "linux_apt": [
+          "sudo",
+          "apt-get",
+          "install",
+          "-y",
+          "ngspice"
+        ],
+        "linux_dnf": [
+          "sudo",
+          "dnf",
+          "install",
+          "-y",
+          "ngspice"
+        ]
+      },
+      "update_commands": {
+        "windows": [
+          "winget",
+          "upgrade",
+          "--id",
+          "ngspice.ngspice",
+          "-e",
+          "--silent"
+        ],
+        "linux_apt": [
+          "sudo",
+          "apt-get",
+          "upgrade",
+          "-y",
+          "ngspice"
+        ],
+        "linux_dnf": [
+          "sudo",
+          "dnf",
+          "upgrade",
+          "-y",
+          "ngspice"
+        ]
+      },
+      "version_flag": "--version",
+      "binary_names": {
+        "windows": "ngspice.exe",
+        "linux": "ngspice"
+      },
+      "dependencies": [],
+"installed": false,
+"installed_version": null,
+"install_path": null,
+"last_checked": null
+    },
+    "kicad": {
+      "display_name": "KiCad",
+      "description": "Open-source EDA suite for schematic capture and PCB layout.",
+      "homepage": "https://www.kicad.org/",
+      "install_commands": {
+        "windows": [
+          "winget",
+          "install",
+          "--id",
+          "KiCad.KiCad",
+          "-e",
+          "--silent"
+        ],
+        "linux_apt": [
+          "sudo",
+          "apt-get",
+          "install",
+          "-y",
+          "kicad"
+        ],
+        "linux_dnf": [
+          "sudo",
+          "dnf",
+          "install",
+          "-y",
+          "kicad"
+        ]
+      },
+      "update_commands": {
+        "windows": [
+          "winget",
+          "upgrade",
+          "--id",
+          "KiCad.KiCad",
+          "-e",
+          "--silent"
+        ],
+        "linux_apt": [
+          "sudo",
+          "apt-get",
+          "upgrade",
+          "-y",
+          "kicad"
+        ],
+        "linux_dnf": [
+          "sudo",
+          "dnf",
+          "upgrade",
+          "-y",
+          "kicad"
+        ]
+      },
+      "version_flag": "--version",
+      "binary_names": {
+        "windows": "kicad.exe",
+        "linux": "kicad"
+      },
+      "installed": false,
+      "installed_version": null,
+      "install_path": null,
+      "last_checked": null
+    }
+  }
+}
